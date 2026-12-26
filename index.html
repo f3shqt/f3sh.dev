@@ -378,8 +378,8 @@ function isleFit(w) {
 function isleTick(w, tm) {
   const I = w.isle, N = I.d.N, y = w.y - scrollY; if (y > H + 40 || y + w.h < -40) return;
   // starts as the island comes into view, finishes just after it reaches the middle of the screen
-  const goal = still ? 1 : clampv((H * .96 - y) / (H * .96 - (H * .44 - w.h / 2))), step = goal - I.p; I.p += Math.abs(step) < .0008 ? step : step * .21; I.n = (I.n || 0) + 1;
-  if (I.first || Math.abs(step) > .0008 || I.n % 2 === 0) { I.d.paint(I.G, I.p, still ? 0 : tm); const a = I.G.a; for (let i = 0; i < a.length; i++) if (a[i] !== I.was[i]) { if (!I.born[i]) I.live.push(i); I.old[i] = I.was[i]; I.was[i] = a[i]; I.born[i] = I.first || still ? -9 : tm; } I.first = false; }
+  const goal = still ? 1 : clampv((H * .96 - y) / (H * .96 - (H * .44 - w.h / 2))), step = goal - I.p; I.p += Math.abs(step) < .0008 ? step : step * (level > 1 ? .21 : .11); I.n = (I.n || 0) + 1;
+  if (I.first || Math.abs(step) > .0008 || I.n % (level > 1 ? 2 : 4) === 0) { I.d.paint(I.G, I.p, still ? 0 : tm); const a = I.G.a; for (let i = 0; i < a.length; i++) if (a[i] !== I.was[i]) { if (!I.born[i]) I.live.push(i); I.old[i] = I.was[i]; I.was[i] = a[i]; I.born[i] = I.first || still ? -9 : tm; } I.first = false; }
   if (!I.live.length) return;
   const E = I.e, px = I.px, W0 = I.im.width, keep = [], seam = clampv(I.t * S * .09, .3, 1); let y0 = 1e9, y1 = 0;
   const box = (a, b, c, d, col) => { for (let y = b; y < d; y++) px.fill(col, y * W0 + a, y * W0 + c); };
@@ -394,7 +394,7 @@ function isleTick(w, tm) {
 function scene() {
   c.setTransform(S, 0, 0, S, 0, 0); 
   if (floor) for (let y = -(((scrollY % floor.h) + floor.h) % floor.h); y < H; y += floor.h) c.drawImage(floor.img, 0, y, floor.w, floor.h);
-  for (const w of wins) { if (w.isle && (still || beat % 2 === 0) && w.beat !== beat) { w.beat = beat; isleTick(w, now); } const y = w.y - scrollY; if (w.img && w.w > 0 && y < H && y + w.h > 0) c.drawImage(w.img, w.x, y, w.w, w.h); }
+  for (const w of wins) { if (w.isle && (still || level < 2 || beat % 2 === 0) && w.beat !== beat) { w.beat = beat; isleTick(w, now); } const y = w.y - scrollY; if (w.img && w.w > 0 && y < H && y + w.h > 0) c.drawImage(w.img, w.x, y, w.w, w.h); }
   for (const p of food) { const k = Math.min(1, (14 - (now - p.t)) / 2); c.globalAlpha = k * .4; c.fillStyle = '#01141c'; c.beginPath(); c.arc(p.x + 5, p.y + 9, p.r, 0, 7); c.fill(); c.globalAlpha = k; c.fillStyle = '#d98a3e'; c.beginPath(); c.arc(p.x, p.y, p.r, 0, 7); c.fill(); c.fillStyle = '#ffd08a'; c.beginPath(); c.arc(p.x - 1, p.y - 1, p.r * .42, 0, 7); c.fill(); }
   c.globalAlpha = 1; for (const f of [...koi].sort((a, b) => a.z - b.z)) koiDraw(f, now);
 }
@@ -414,12 +414,12 @@ vec2 P=uv*size,ab=b-a;float k=clamp(dot(P-a,ab)/max(dot(ab,ab),1e-4),0.,1.);floa
 float e=distance(P,drop.xy);s-=drop.z*exp(-e*e/500.);
 o=vec4(clamp(s,-3.,3.),c.r,0,1);}`);
   const show = prog(`#version 300 es
-precision highp float;in vec2 uv;out vec4 o;uniform sampler2D h,s;uniform vec2 px,size;uniform float t,scroll,off;uniform vec4 lamp[12];uniform vec3 torch;
+precision highp float;in vec2 uv;out vec4 o;uniform sampler2D h,s;uniform vec2 px,size;uniform float t,scroll,off,slip;uniform vec4 lamp[12];uniform vec3 torch;
 float net(vec2 p,float t){float d=1.;mat2 m=mat2(.8,.6,-.6,.8);for(int i=0;i<3;i++){p=m*p*1.27+vec2(t*.21,-t*.17);p+=.9*sin(p.yx*1.1+t*.5);d=min(d,abs(sin(p.x)+cos(p.y))*.62);}return pow(1.-d,7.);}
 void main(){vec2 z=uv+vec2(0,off);float l=texture(h,z-vec2(px.x,0)).r,r=texture(h,z+vec2(px.x,0)).r,b=texture(h,z-vec2(0,px.y)).r,u=texture(h,z+vec2(0,px.y)).r,c=texture(h,z).r;
 vec2 g=vec2(r-l,u-b);vec2 P=uv*size;P.y-=scroll;
 vec2 w=vec2(cos(P.x*.021+t*1.1+sin(P.y*.013+t*.6)*1.6),cos(P.y*.024-t*.9+sin(P.x*.015-t*.5)*1.6));
-vec2 n=g*26.+w*1.7;vec2 q=uv+n/size;
+vec2 n=g*26.+w*1.7;vec2 q=uv+n/size+vec2(0,slip);
 vec3 k=vec3(texture(s,q+n*.10/size).r,texture(s,q).g,texture(s,q-n*.10/size).b);
 float ca=net((P+n*2.5)*.0125,t*1.2);
 float focus=(l+r+u+b-4.*c);
@@ -456,11 +456,12 @@ function water() {
     gl.drawArrays(gl.TRIANGLES, 0, 3); G.hs.reverse();
   }
 }
-function shine(t) {
+let sceneY = scrollY;
+function shine(t, fresh) {
   gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); gl.useProgram(G.show.p); const v = G.show.u;
-  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, G.st); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sc);
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, G.st); if (fresh) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sc);
   gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, G.hs[0].t);
-  gl.uniform1i(v.h, 0); gl.uniform1i(v.s, 1); gl.uniform2f(v.px, 1 / G.w, 1 / G.h); gl.uniform2f(v.size, W, H); gl.uniform1f(v.t, t); gl.uniform1f(v.scroll, scrollY); gl.uniform1f(v.off, (lastY - scrollY) / H);
+  gl.uniform1i(v.h, 0); gl.uniform1i(v.s, 1); gl.uniform2f(v.px, 1 / G.w, 1 / G.h); gl.uniform2f(v.size, W, H); gl.uniform1f(v.t, t); gl.uniform1f(v.scroll, scrollY); gl.uniform1f(v.off, (lastY - scrollY) / H); gl.uniform1f(v.slip, (sceneY - scrollY) / H);
   // underwater lamps sit in the walls of whichever pools are on screen
   const lamps = new Float32Array(48); let q = 0; const far = Math.max(190, Math.min(330, W * .23));
   for (const o of wins) { const r = o.el.getBoundingClientRect(); if (r.bottom < -80 || r.top > H + 80) continue; const spots = o.art === 'name' && W > 700 ? [[0, .6], [.27, 0], [.73, 0], [1, .6]] : o.art === 'plain' ? [[.5, .9]] : W > 760 ? [[-.12, .5], [1.12, .5]] : [[0, .5], [1, .5]]; for (const [x, y] of spots) if (q < 12) lamps.set([r.left + x * r.width, H - (r.top + y * r.height), far, .74], q++ * 4); }
@@ -481,24 +482,29 @@ function step() {
   mouse.px = mouse.x; mouse.py = mouse.y;
 }
 // one picture, with the fish placed k of the way between the last two steps
-function draw(ms, k) {
+function draw(ms, k, fresh = true) {
   now = ms / 1000; const dy = scrollY - seenY; seenY = scrollY;
   if (dy) { for (const p of food) p.y -= dy; for (const f of koi) slide(f, -dy); }
   for (const f of koi) { const m = f.L * 1.5, y = f.s[0].y, j = y < -m ? H + 2 * m - 4 : y > H + m ? -H - 2 * m + 4 : 0; if (j) slide(f, j); }
-  if (c) { const real = koi.map(f => [f.s, f.ph]); if (k < 1) for (const f of koi) if (f.o) { f.r ||= f.s.map(() => ({x:0, y:0})); f.s.forEach((p, i) => { const q = f.o[i]; f.r[i].x = q.x + (p.x - q.x) * k; f.r[i].y = q.y + (p.y - q.y) * k; }); f.s = f.r; f.ph = f.oph + (f.ph - f.oph) * k; }
-    scene(); koi.forEach((f, i) => { [f.s, f.ph] = real[i]; }); }
-  if (G) shine(now);
+  if (c && fresh) { const real = koi.map(f => [f.s, f.ph]); if (k < 1) for (const f of koi) if (f.o) { f.r ||= f.s.map(() => ({x:0, y:0})); f.s.forEach((p, i) => { const q = f.o[i]; f.r[i].x = q.x + (p.x - q.x) * k; f.r[i].y = q.y + (p.y - q.y) * k; }); f.s = f.r; f.ph = f.oph + (f.ph - f.oph) * k; }
+    scene(); sceneY = scrollY; koi.forEach((f, i) => { [f.s, f.ph] = real[i]; }); }
+  if (G) shine(now, fresh);
 }
 function frame(ms) { now = ms / 1000; step(); draw(ms, 1); }
-// physics keeps to 60 steps a second on every monitor; pictures go up to 144 a second, or fewer if the computer is busy
-const TICK_MS = 1000 / 60; let owed = 0, last = 0, drawn = 0, count = 0, mark = 0, calm = 0, wait = 12;
+// physics keeps to 60 steps a second on every monitor, and pictures go up to 144 a second.
+// if a computer can't keep up: level 1 redraws the fish on every other picture, levels 2 and 3 also draw fewer pixels
+const TICK_MS = 1000 / 60; let owed = 0, last = 0, drawn = 0, turnNo = 0, gaps = [], best = 17, calm = 0, wait = 3, strikes = 0;
 function loop(ms) {
   requestAnimationFrame(loop); const gap = ms - last; last = ms; owed = Math.min(owed + gap, TICK_MS * 3);
-  if (ms - drawn < (level ? 14 : 6.4)) return;
+  gaps.push(gap); if (ms - drawn < 6.4) return; drawn = ms;
   now = ms / 1000; while (owed >= TICK_MS) { owed -= TICK_MS; step(); }
-  if (ms - drawn > 400) { count = 0; mark = ms; } drawn = ms; draw(ms, owed / TICK_MS);
-  if (++count >= (level && ms - mark > 1200 ? 12 : 60) || ms - mark > 2500) { const mean = (ms - mark) / count, slow = mean > (level ? 21 : 12.5); count = 0; mark = ms;
-    if (ms < 2500) return; if (slow && level < 3) { level++; calm = ms; wait *= 2; if (level > 1) fit(); } else if (!slow && level > 1 && ms - calm > wait * 1000) { level--; calm = ms; fit(); } }
+  draw(ms, owed / TICK_MS, !level || !G || ++turnNo % 2 === 0);
+  if (gap > 250 || ms < 1500) { gaps = []; strikes = 0; return; }  // just loaded, or the tab was hidden: not the computer's fault
+  if (gaps.length < 8 || gaps.reduce((a, b) => a + b) < 800) return;
+  const mean = gaps.reduce((a, b) => a + b) / gaps.length; best = Math.max(4, Math.min(best * 1.05, gaps.sort((a, b) => a - b)[gaps.length >> 2])); gaps = [];
+  const slow = mean > (level ? Math.max(11, best * 1.5) : best * 1.3); strikes = slow ? strikes + 1 : 0;
+  if (strikes > 1 && level < 3) { if (ms - calm < 5000) wait = Math.min(20, wait * 1.5); level++; calm = ms; strikes = 0; if (level > 1) fit(); }
+  else if (!slow && level && ms - calm > wait * 1000) { level--; calm = ms; if (level) fit(); }  // always climb back up
 }
 addEventListener('pointermove', e => { if (!mouse.on) { mouse.px = e.clientX; mouse.py = e.clientY; } mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = true; });
 addEventListener('pointerdown', e => {
@@ -517,16 +523,15 @@ if (document.fonts) document.fonts.load('800 40px "Barlow Condensed"').then(() =
 if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
   const pair = [["#ff6a3a","M39.67 16.74C38.35 18.49 38.5 22.11 38.27 23.67C38.04 25.23 38.25 25.37 38.29 26.11C38.33 26.86 38.38 27.48 38.51 28.13C38.64 28.78 38.82 29.32 39.06 30C39.31 30.68 39.69 31.38 39.97 32.21C40.25 33.04 40.59 34.04 40.74 34.99C40.9 35.95 40.95 36.99 40.88 37.94C40.82 38.89 40.86 39.84 40.36 40.71C39.87 41.58 40.15 42.77 37.92 43.15C35.7 43.54 27.52 42.18 27.04 43C26.55 43.83 33.56 46.94 35.03 48.11C36.51 49.28 36.01 48.15 35.89 50.04C35.78 51.92 33.42 59.2 34.36 59.4C35.29 59.59 39.37 53.12 41.51 51.19C43.65 49.26 45.54 48.85 47.19 47.81C48.83 46.77 50.01 46.26 51.38 44.96C52.76 43.66 54.32 42.06 55.43 40.01C56.53 37.97 57.65 35.24 58.02 32.69C58.39 30.14 58.2 27.09 57.65 24.72C57.1 22.36 55.91 20.18 54.72 18.5C53.53 16.82 51.95 15.54 50.53 14.65C49.11 13.76 47.98 12.81 46.17 13.16C44.36 13.51 40.98 14.99 39.67 16.74Z"],
     ["#f4fbfa","M24.33 47.26C25.65 45.51 25.5 41.89 25.73 40.33C25.96 38.77 25.75 38.63 25.71 37.89C25.67 37.14 25.62 36.52 25.49 35.87C25.36 35.22 25.18 34.68 24.94 34C24.69 33.32 24.31 32.62 24.03 31.79C23.75 30.96 23.41 29.96 23.26 29.01C23.1 28.05 23.05 27.01 23.12 26.06C23.18 25.11 23.14 24.16 23.64 23.29C24.13 22.42 23.85 21.23 26.08 20.85C28.3 20.46 36.48 21.82 36.96 21C37.45 20.17 30.44 17.06 28.97 15.89C27.49 14.72 27.99 15.85 28.11 13.96C28.22 12.08 30.58 4.8 29.64 4.6C28.71 4.41 24.63 10.88 22.49 12.81C20.35 14.74 18.46 15.15 16.81 16.19C15.17 17.23 13.99 17.74 12.62 19.04C11.24 20.34 9.68 21.94 8.57 23.99C7.47 26.03 6.35 28.76 5.98 31.31C5.61 33.86 5.8 36.91 6.35 39.28C6.9 41.64 8.09 43.82 9.28 45.5C10.47 47.18 12.05 48.46 13.47 49.35C14.89 50.24 16.02 51.19 17.83 50.84C19.64 50.49 23.02 49.01 24.33 47.26Z"]].map(([c, d]) => [c, new Path2D(d)]);
-  const box = document.createElement('canvas'), g = box.getContext('2d'), n = 24, frames = []; box.width = box.height = 32; g.scale(.5, .5);
+  const box = document.createElement('canvas'), g = box.getContext('2d'), n = 120, frames = []; box.width = box.height = 32; g.scale(.5, .5);
   for (let i = 0; i < n; i++) {
     g.clearRect(0, 0, 64, 64); g.fillStyle = '#0b1c26'; g.beginPath(); g.roundRect(0, 0, 64, 64, 14); g.fill();
     g.save(); g.translate(32, 32); g.rotate(-i / n * Math.PI * 2); g.translate(-32, -32); for (const [c, p] of pair) { g.fillStyle = c; g.fill(p); } g.restore();
     frames.push(box.toDataURL());
   }
   const [old, icon] = document.querySelectorAll('link[rel=icon]'); old.remove(); icon.type = 'image/png';
-  // extensions hear about every icon change, so keep it slow and hold it still while the page is moving
-  let rest = 0, at = 0; addEventListener('scroll', () => rest = performance.now() + 500, {passive:true});
-  setInterval(() => { if (!document.hidden && performance.now() > rest) icon.href = frames[at = (at + 1) % n]; }, 250);
+  // 30 pictures a second, one lap every four seconds, resting while the tab is hidden
+  let at = -1; setInterval(() => { const i = (performance.now() / 4000 * n | 0) % n; if (i !== at && !document.hidden) icon.href = frames[at = i]; }, 33);
 }
 </script>
 </body>
