@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>f3sh.dev</title>
-<meta name="description" content="f3sh.dev: CivCraft, Peggle Multiplayer, Scales and hiseek.">
+<meta name="description" content="f3sh.dev: CivCraft, Peggle Multiplayer, Scales and Hiseek.">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -19,7 +19,7 @@ body{margin:0;color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overfl
 a{color:inherit}
 :focus-visible{outline:3px solid var(--koi);outline-offset:3px}
 .deck{background:var(--deck)}
-main{cursor:pointer}
+main{cursor:pointer;-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .pool{position:relative}
 .hero{height:min(80svh,820px);min-height:360px}
@@ -44,7 +44,27 @@ h2{margin:0 0 14px;font:800 clamp(42px,5.4vw,76px)/.95 "Barlow Condensed",Impact
 .lnk{min-height:44px;display:inline-flex;align-items:center;font-weight:600;text-underline-offset:4px}
 .lnk:hover{color:var(--koi)}
 .wait{color:var(--soft);font-weight:500}
-.last{height:200px}
+.last{height:clamp(300px,52vh,480px)}
+.toys .text{align-self:stretch;justify-content:flex-start}
+.toy{width:100%;padding:18px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.text .toy p,.toy label{flex:1 1 100%;margin:0;max-width:none}
+button{font:inherit;cursor:pointer}.btn{border:0}
+.btn.alt{background:#ffc04a}.btn.red{background:#e23a2e;color:#fff}.btn.alt:hover,.btn.red:hover{background:var(--ink);color:#1a0b05}
+.btn:active{transform:translateY(2px)}
+.toy input{flex:1 1 140px;min-height:46px;padding:0 14px;border:1px solid #3d525d;border-radius:4px;background:#050a0e;color:var(--ink);font:inherit}
+.toy input::placeholder{color:#8398a2}
+#answer{min-height:1.55em;font-weight:600}
+#shelf li{color:var(--soft)}#shelf li.got{color:var(--ink);font-weight:600}#shelf li.got::before{content:"✓ ";color:var(--koi)}
+.plain{background:none;border:0;padding:0;color:inherit;text-decoration:underline}
+#nope.sunk{animation:sink .95s cubic-bezier(.5,-.3,.9,.6) forwards;pointer-events:none;position:relative;z-index:3}
+@keyframes sink{80%{opacity:1}to{transform:translateY(65vh) rotate(200deg) scale(.5);opacity:0}}
+#note{position:fixed;z-index:9;left:50%;bottom:24px;transform:translate(-50%,160%);width:max-content;max-width:min(560px,calc(100vw - 32px));padding:14px 22px;border-radius:12px;background:var(--ink);color:#0b1c26;font-weight:600;box-shadow:0 10px 30px rgba(0,8,14,.6);visibility:hidden;transition:transform .35s cubic-bezier(.2,1.3,.5,1),visibility 0s .35s;pointer-events:none}
+#note.on{transform:translate(-50%,0);visibility:visible;transition-delay:0s}
+.float{position:absolute;z-index:5;transform:translate(-50%,-50%);font:800 22px/1 "Barlow Condensed",Impact,sans-serif;white-space:nowrap;text-shadow:0 2px 0 #06222c,0 0 12px #06222c;pointer-events:none;animation:up 2.2s ease-out forwards}
+.float.big{font-size:32px}
+@keyframes up{0%{opacity:0;margin-top:14px}12%{opacity:1}70%{opacity:1}to{opacity:0;margin-top:-56px}}
+.drop{position:fixed;top:0;z-index:6;line-height:1;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#note{transition:none}.float,#nope.sunk{animation:none}#nope.sunk{visibility:hidden}}
 footer{padding:26px var(--gap);display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;justify-content:space-between}
 footer p{margin:0;font-size:15px;color:var(--soft)}
 @media(max-width:760px){
@@ -107,7 +127,7 @@ footer p{margin:0;font-size:15px;color:var(--soft)}
 
   <section class="row" id="hiseek">
     <div class="deck slab text">
-      <h2>hiseek</h2>
+      <h2>Hiseek</h2>
       <p>Give it a playlist link. It looks for each track on Soulseek, picks the best copy it can find, and asks you when it isn’t sure.</p>
       <ul>
         <li>Checks the spectrum of every lossless download</li>
@@ -119,12 +139,28 @@ footer p{margin:0;font-size:15px;color:var(--soft)}
     </div>
     <div class="pool isle" data-m="isle-playlist" role="img" aria-label="Mosaic of a playlist with every track ticked off"></div>
   </section>
-  <div class="pool last" data-m="plain"></div>
+  <section class="row toys" id="shallow">
+    <div class="deck slab text">
+      <h2>The shallow end</h2>
+      <p>You’ve run out of projects. Here is some nonsense.</p>
+      <div class="toy"><p id="ducksay" role="status">The pond could use a duck.</p><button class="btn" id="duck" type="button">Add a duck</button><button class="btn alt" id="bigduck" type="button" hidden>Release the bigger duck</button></div>
+      <form class="toy" id="ask"><label for="q">Ask the fish a question. He is very wise.</label><input id="q" type="text" autocomplete="off" maxlength="120" placeholder="Should I get a haircut?"><button class="btn" type="submit">Ask</button><p id="answer" role="status"></p></form>
+      <div class="toy"><p id="nopesay" role="status">This button does nothing good.</p><button class="btn red" id="nope" type="button">Do not press</button></div>
+    </div>
+    <div class="deck slab text">
+      <h2>Secrets</h2>
+      <p id="tally">There are nine silly things hidden in this pond.</p>
+      <ul id="shelf"></ul>
+      <button class="lnk plain" id="mute" type="button">Turn sound off</button>
+    </div>
+  </section>
+  <div class="pool last" data-m="plain" id="duckpond"></div>
 </main>
 <footer class="deck">
   <a class="lnk" href="https://github.com/f3shqt" target="_blank" rel="noopener">github.com/f3shqt</a>
   <p>Not affiliated with Mojang, PopCap Games or Electronic Arts.</p>
 </footer>
+<div id="note" role="status"></div>
 
 <script>
 {
@@ -148,6 +184,8 @@ const arts = {
     let fs = 10; const font = () => g.font = `800 ${fs}px "Barlow Condensed",Impact,sans-serif`;
     do { fs++; font(); } while (g.measureText(lines[0]).width < n * .8 && fs * .74 * lines.length < m * .62);
     lines.forEach((l, i) => g.fillText(l, n / 2, m / 2 + fs * .26 + (i - (lines.length - 1) / 2) * fs * .82));
+    const wide = q => g.measureText(q).width, base = i => m / 2 + fs * .26 + (i - (lines.length - 1) / 2) * fs * .82, left = i => n / 2 - wide(lines[i]) / 2, e = lines.length - 1;
+    return {dot:[left(e) + wide(two ? '' : 'f3sh') + wide('.') / 2, base(e) - fs * .07, fs * .13], three:[left(0) + wide('f') + wide('3') / 2, base(0) - fs * .36, wide('3') / 2, fs * .37]};
   },
   plain() {}
 };
@@ -164,7 +202,7 @@ function lay(w) {
   const r = w.el.getBoundingClientRect(), top = r.top + scrollY, x0 = Math.ceil(r.left / T), y0 = Math.ceil(top / T), n = Math.floor(r.right / T) - x0, m = Math.floor((top + r.height) / T) - y0; w.x = x0 * T; w.y = y0 * T; w.w = n * T; w.h = m * T;
   const a = document.createElement('canvas'); a.width = n; a.height = m;
   const g = a.getContext('2d', {willReadFrequently:true}); g.fillStyle = P.aqua; g.fillRect(0, 0, n, m);
-  arts[w.art](g, n, m);
+  const at = arts[w.art](g, n, m); if (at) { w.dot = {x:w.x + at.dot[0] * T, y:w.y + at.dot[1] * T, r:Math.max(20, at.dot[2] * T)}; w.three = {x:w.x + at.three[0] * T, y:w.y + at.three[1] * T, w:at.three[2] * T, h:at.three[3] * T}; }
   const px = g.getImageData(0, 0, n, m).data, b = document.createElement('canvas'); b.width = Math.ceil(w.w * S); b.height = Math.ceil(w.h * S);
   const o = b.getContext('2d'); o.scale(S, S); const q = rnd(99 + x0);
   for (let y = 0; y < m; y++) for (let x = 0; x < n; x++) {
@@ -224,17 +262,18 @@ function stock() {
   const n = Math.max(5, Math.min(11, W * H / 105000 | 0));
   koi = Array.from({length:n}, (_, i) => {
     const kind = KINDS[i % KINDS.length], L = (W < 700 ? 92 : 134) * (.82 + (i * .618 % 1) * .5), x = W * (.08 + i * .381966 % 1 * .84), y = H * (.12 + i * .61803 % 1 * .76), a = i * 2.4;
-    return {L, a, da:0, v:.8, ph:i * 2, w:i * 9, eff:.5, beat:0, scare:0, flare:0, z:i * .37 % 1, kind, ...skin(kind, i * 3 + 2), fin:kind.fin,
+    return {L, L0:L, fat:1, name:NAMES[i % NAMES.length], a, da:0, v:.8, ph:i * 2, w:i * 9, eff:.5, beat:0, scare:0, flare:0, z:i * .37 % 1, kind, ...skin(kind, i * 3 + 2), fin:kind.fin,
       s:Array.from({length:M}, (_, j) => ({x:x - Math.cos(a) * j * L * SPAN / (M - 1), y:y - Math.sin(a) * j * L * SPAN / (M - 1)}))};
   });
 }
 const turn = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
 function swim(f, t) {
+  if (drain) return sink(f); if (party) f.ph += .16;
   const h = f.s[0], dx = mouse.x - h.x, dy = mouse.y - h.y, d = Math.hypot(dx, dy); let want = f.a + Math.sin(t * .31 + f.w) * .5 + Math.sin(t * .17 + f.w * 2) * .5, go = .9, keen = 0;
   if (mouse.on && d < 150 && mouse.v > 24) f.scare = 1;
   let bite = null, bd = 520; for (const p of food) { const q = Math.hypot(p.x - h.x, p.y - h.y); if (q < bd) { bd = q; bite = p; } }
-  if (f.scare > .06) { want = Math.atan2(-dy, -dx); go = 1 + 4.6 * f.scare; f.scare *= .97; keen = 1; }
-  else if (bite) { want = Math.atan2(bite.y - h.y, bite.x - h.x); go = bd < 60 ? 1.3 : 2.5; keen = .8; if (bd < 12) { food.splice(food.indexOf(bite), 1); drops.push([h.x, h.y, .55]); } }
+  if (f.scare > .06) { want = f.away ?? Math.atan2(-dy, -dx); go = 1 + 4.6 * f.scare; f.scare *= .97; keen = 1; if (f.scare <= .06) f.away = undefined; }
+  else if (bite) { want = Math.atan2(bite.y - h.y, bite.x - h.x); go = bd < 60 ? 1.3 : 2.5; keen = .8; if (bd < 12) { food.splice(food.indexOf(bite), 1); eaten(f); drops.push([h.x, h.y, .55]); } }
   else if (mouse.on && d < 300 && d > 90) { want = Math.atan2(dy, dx) + Math.sin(t * .6 + f.w) * .8; go = 1.15; }
   if (!bite) { const m = 60; if (h.x < m) want = turn(0, f.a) > 0 ? .5 : -.5; else if (h.x > W - m) want = turn(0, f.a) > 0 ? 2.6 : -2.6; }
   for (const o of koi) if (o !== f) for (const k of [0, 8, 16]) { const ox = h.x - o.s[k].x, oy = h.y - o.s[k].y, q = Math.hypot(ox, oy), R = (f.L + o.L) * .3; if (q < R) want += turn(want, Math.atan2(oy, ox)) * (1 - q / R) * (bite ? .25 : .7); }
@@ -264,7 +303,7 @@ function fan(x, y, a, len, spread, side, col, al, ph) { // one paired fin, with 
   c.strokeStyle = rgba(mixc(col, [255,255,255], .5), .5 * al); c.lineWidth = Math.max(.5, len * .016); c.beginPath(); for (let i = 0; i <= n; i++) { c.moveTo(len * .05, len * .02); c.lineTo(tip[i][0] * .95, tip[i][1] * .95); } c.stroke(); c.restore();
 }
 function fins(f, at, sh) {
-  const L = f.L, H0 = WIDE * L, al = sh ? -.3 : 1, row = Math.sin(f.ph * .55) * .16 * (1 - f.scare);
+  const L = f.L, H0 = WIDE * L * f.fat, al = sh ? -.3 : 1, row = Math.sin(f.ph * .55) * .16 * (1 - f.scare);
   for (const q of [-1, 1]) {
     const p = at(.235, q * half(.235) * H0 * .84), open = 1.95 - f.flare * .95 + row * q + f.da * q * 14; fan(p.x, p.y, p.a + q * open, L * .235, 1.05, q, f.fin, al, f.ph * .8);
     const r = at(.56, q * half(.56) * H0 * .8); fan(r.x, r.y, r.a + q * (2.42 - f.flare * .4 - row * q * .5), L * .13, .9, q, f.fin, al, f.ph * .8 + 1);
@@ -277,7 +316,7 @@ function fins(f, at, sh) {
     c.strokeStyle = rgba(mixc(f.fin, [255,255,255], .5), .42); c.lineWidth = L * .0042; c.beginPath(); for (const m of [.25, .5, .75, 1]) top.forEach((p, i) => { const o = low[i], x = o.x + (p.x - o.x) * m, y = o.y + (p.y - o.y) * m; i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.stroke(); }
 }
 function body(f, at, img, n, ox = 0, oy = 0) {
-  const H0 = WIDE * f.L * TW / (TW - 6), l = f.L / n + 1;
+  const H0 = WIDE * f.L * f.fat * TW / (TW - 6), l = f.L / n + 1;
   for (let i = n - 1; i >= 0; i--) { const u = i / n, p = at(u + .5 / n), a = -Math.cos(p.a) * S, b = -Math.sin(p.a) * S; c.setTransform(a, b, -b, a, (p.x + ox) * S, (p.y + oy) * S); c.drawImage(img, u * TL, 0, TL / n + TL / f.L, TW, -l / 2, -H0, l + .4, H0 * 2); }
   c.setTransform(S, 0, 0, S, 0, 0);
 }
@@ -287,7 +326,7 @@ function koiDraw(f, t) {
   c.globalAlpha = 1; fins(f, at, false);
   // barbels
   c.strokeStyle = rgba(mixc(f.kind.base, [90,50,40], .35), .9); c.lineWidth = Math.max(.8, L * .007); c.lineCap = 'round'; c.beginPath(); for (const q of [-1, 1]) { const p = at(.018, q * L * .036), a = p.a + q * 1.0 + Math.sin(f.ph * .6) * .12; c.moveTo(p.x, p.y); c.quadraticCurveTo(p.x + Math.cos(a) * L * .035, p.y + Math.sin(a) * L * .035, p.x + Math.cos(a + q * .7) * L * .055, p.y + Math.sin(a + q * .7) * L * .055); } c.stroke();
-  body(f, at, f.pic, L > 170 ? 44 : 26);
+  body(f, at, f.pic, f.fat > 1.1 ? 72 : L > 170 ? 44 : 26);
   // dorsal fin, folding from side to side with each stroke
   const lean = u => Math.sin(f.ph - u * 4.6 - .7) * L * .034 * (.4 + f.eff); c.beginPath(); for (let i = 0; i <= 12; i++) { const u = .33 + i / 12 * .36, p = at(u); i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y); } for (let i = 12; i >= 0; i--) { const k = i / 12, u = .345 + k * .39, p = at(u, lean(u) * Math.sin(Math.min(1, k * 2.4 + .1) * Math.PI / 2) * (1 - k * .35)); c.lineTo(p.x, p.y); } c.closePath(); c.fillStyle = rgba(mixc(f.kind.base, f.fin, .6), .72); c.fill();
   c.strokeStyle = rgba(f.kind.base.map(v => v * .45), .4); c.lineWidth = L * .008; c.beginPath(); for (let i = 0; i <= 10; i++) { const p = at(.33 + i / 10 * .36); i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y); } c.stroke();
@@ -329,7 +368,7 @@ const ISLES = {
     const N = 104, L = terrain(N, 23, (u, v, n) => { const a = Math.atan2(v + .06, u + .04), r = Math.hypot(u + .04, v + .06), m = Math.exp(-((u + .20) ** 2 + (v + .20) ** 2) * 7.5), m2 = Math.exp(-((u - .36) ** 2 + (v + .06) ** 2) * 15) * .62, lag = Math.exp(-((u - .14) ** 2 + (v - .36) ** 2) * 17) * .62, k = Math.abs(n(u * 4 + 7, v * 4) - .5) * 2, e = .56 - r * .92 + (n(u * 2.2 + 30, v * 2.2) - .5) * .5; const h = clampv(e * .55 + m * (1.02 - k * .5) + m2 * (1 - k * .5) - lag + (n(u * 8, v * 8) - .5) * .08, -.4, 1.2); return [h, h]; });
     const trees = forest(N, L, 9, .42, .08, .50), palms = forest(N, L, 4, .0, .012, .05).filter((_, i) => i % 3 === 0), un = x => x / N * 2 - 1; let top = 0, ti = 0; L.h.forEach((h, i) => { if (h > top) { top = h; ti = i; } }); const px = ti % N, py = ti / N | 0;
     let li = 0, lb = -9; for (let y = 8; y < N - 8; y++) for (let x = 8; x < N - 8; x++) { const h = L.h[y * N + x], q = x * .9 + y * .25; if (h > .035 && h < .09 && q > lb && x < N * .9) { lb = q; li = y * N + x; } } const lx = li % N, ly = li / N | 0;
-    return {N, paint(G, p, t) {
+    return {N, poke:(x, y) => Math.abs(x - lx) < 7 && Math.abs(y - (ly - 4)) < 9 && (dance(), true), paint(G, p, t) {
       const k = soft(span(p, .02, .72)), sea = top * .97 * (1 - k) + Math.sin(t * .9) * .005, dry = span(p, .5, .9);
       for (let y = 0, i = 0; y < N; y++) for (let x = 0; x < N; x++, i++) { const h = L.h[i] - rimOf(un(x), un(y)) * .8, d = h - sea - .006 * Math.sin(x * .5 + t * 1.6) * Math.sin(y * .4 - t); if (d < -.17) { G.a[i] = -1; continue; } if (d < 0) { G.a[i] = d > -.022 ? C.foam : d > -.085 ? C.pale : C.shoal; continue; }
         let c = h > .93 ? C.snow : h > .70 ? C.rock : h > .55 ? C.crag : h > .05 ? (L.g[i] > .5 ? C.lush : C.grass) : C.sand; if (d < .03) c = blend(c, C.wet, .75); else if (h < .55 && h > .05 && d < .16) c = blend(c, C.crag, .5 * (1 - d / .16)); // still wet and bare
@@ -347,22 +386,24 @@ const ISLES = {
     const N = 104, q = rnd(8), pegs = [], half = u => u < 0 || u > 1 ? 0 : 15.5 * Math.pow(Math.sin(Math.pow(u, .62) * 3.0), .8);
     for (let j = -4; j <= 4; j++) for (let i = 0; i < 17; i++) { const x = 6 + i * 6 + (j & 1) * 3, u = (x - 6) / 68, y = j * 5.2, body = Math.abs(y) <= half(u) - .5, tl = x > 70 && x < 100 && Math.abs(Math.abs(y) - (x - 70) * .62) < 5.2, fin = x > 24 && x < 40 && Math.abs(Math.abs(y) - 15.6 - (x - 24) * .2) < 3; if (!body && !tl && !fin) continue; const blot = Math.sin(x * .16 + 1.1) + Math.sin(y * .3 + x * .07) * .5 > .35; pegs.push({x, y, u:(x - 6) / 94, c:body ? (blot ? K.koi : K.white) : fin ? K.steel : j & 1 ? K.white : K.orange, z:q()}); }
     const eye = pegs.filter(s => s.x > 12 && s.x < 18 && Math.abs(s.y) > 4 && Math.abs(s.y) < 7); pegs.forEach(s => { if (s.x < 12) s.c = K.white; }); eye.forEach(s => s.c = 0x1b2c4a);
-    return {N, paint(G, p, t) { G.a.fill(-1); const go = soft(span(p, .5, .7)), w = p * 26 + t * 1.6;
-      for (const s of pegs) { const a = s.u * .22 + s.z * .16, k = span(p, a, a + .2); if (k <= 0) continue; const drop = k < .62 ? (k / .62) ** 2 : 1 - Math.sin((k - .62) / .38 * 3.14) * .13, bend = Math.sin(s.u * 5 - w) * (1.2 + s.u * 9) * go, y = 54 + s.y + bend, lit = Math.abs(s.u - span(p, .52, .92) * 1.3 + .1) < .07 && p > .52 && p < .92; const near = soft(clampv(k * 1.7)); peg(G, s.x - 1, y - 20 * (1 - drop), .4 + 2 * near, blend(0x0d5468, s.c, near), lit); /* comes up out of the deep, so it never crosses the edge of the picture */ }
+    return {N, poke(x, y) { const up = pegs.filter(s => s.px !== undefined && !(now - s.hit < 7)); const hit = up.find(s => Math.hypot(s.px - x, s.py - y) < 4.2); if (!hit) return false;
+      const run = [hit]; for (let i = 0; i < run.length && run.length < 9; i++) for (const s of up) if (run.length < 9 && !run.includes(s) && Math.hypot(s.px - run[i].px, s.py - run[i].py) < 7.5) run.push(s); if (still) return found('pegs'), true;
+      run.forEach((s, i) => { s.hit = now + i * .07; plink(i, i * .07); }); found('pegs', up.length === run.length ? 'You popped the entire fish. It’ll grow back.' : ''); return true; }, paint(G, p, t) { G.a.fill(-1); const go = soft(span(p, .5, .7)), w = p * 26 + t * 1.6;
+      for (const s of pegs) { const a = s.u * .22 + s.z * .16, k = span(p, a, a + .2); if (k <= 0) continue; const drop = k < .62 ? (k / .62) ** 2 : 1 - Math.sin((k - .62) / .38 * 3.14) * .13, bend = Math.sin(s.u * 5 - w) * (1.2 + s.u * 9) * go, y = 54 + s.y + bend, lit = Math.abs(s.u - span(p, .52, .92) * 1.3 + .1) < .07 && p > .52 && p < .92; let near = soft(clampv(k * 1.7)); s.px = s.x - 1; s.py = y; const ago = t - s.hit; if (ago > 0 && ago < 7.4) { if (ago < .14) { peg(G, s.px, y, 2.4, s.c, 1); continue; } if (ago < 7) continue; near *= (ago - 7) / .4; } peg(G, s.x - 1, y - 20 * (1 - drop), .4 + 2 * near, blend(0x0d5468, s.c, near), lit); /* comes up out of the deep, so it never crosses the edge of the picture */ }
     }};
   },
   /* a wall of fish scales that lights up like an equaliser */
   scales() {
-    const N = 104, W = 10, lv = noise(19);
-    return {N, paint(G, p, t) { G.a.fill(-1); const rows = 13, cols = 11, amp = soft(span(p, .28, .5)), beat = p * 9 + t * .8;
-      for (let j = rows - 1; j >= 0; j--) for (let i = -1; i < cols; i++) { const cx = i * W + (j % 2 ? W / 2 : 0) + 5, cy = 6 + j * 7.4, a = (cx / N * .55 + j / rows * .45) * .28, k = over(span(p, a, a + .12)); if (k <= 0) continue; const col = cx / N, level = amp * clampv(lv(col * 5 + 3, beat) * .75 + lv(col * 11, beat * 1.7 + 9) * .5 * (1 - col * .3)), up = 1 - (j + .5) / rows, on = up < level, top = on && up > level - 1 / rows * 1.2; let c = on ? up > .62 ? K.white : up > .4 ? K.gold : up > .2 ? 0xff7a26 : 0xff5420 : blend(0x1c6f86, 0x123f58, j / rows); if (top) c = blend(c, 0xffffff, .35);
+    const N = 104, W = 10, lv = noise(19), rung = new Map();
+    return {N, hold:true, poke(x, y) { for (let j = 0; j < 13; j++) for (let i = -1; i < 11; i++) { if (Math.hypot(x - i * W - (j % 2 ? W / 2 : 0) - 5, y - 6 - j * 7.4) > 6) continue; const key = j * 20 + i; if (now - rung.get(key) < .3) return true; rung.set(key, now); const n = i + 1 + (12 - j) * 2; tone(note([0, 2, 4, 7, 9][n % 5] + 12 * (n / 5 | 0) - 12), 0, .5, 'triangle', .14); found('scales'); return true; } return false; }, paint(G, p, t) { G.a.fill(-1); const rows = 13, cols = 11, amp = soft(span(p, .28, .5)), beat = p * 9 + t * .8;
+      for (let j = rows - 1; j >= 0; j--) for (let i = -1; i < cols; i++) { const cx = i * W + (j % 2 ? W / 2 : 0) + 5, cy = 6 + j * 7.4, a = (cx / N * .55 + j / rows * .45) * .28, k = over(span(p, a, a + .12)); if (k <= 0) continue; const col = cx / N, level = amp * clampv(lv(col * 5 + 3, beat) * .75 + lv(col * 11, beat * 1.7 + 9) * .5 * (1 - col * .3)), up = 1 - (j + .5) / rows, on = up < level, top = on && up > level - 1 / rows * 1.2; let c = on ? up > .62 ? K.white : up > .4 ? K.gold : up > .2 ? 0xff7a26 : 0xff5420 : blend(0x1c6f86, 0x123f58, j / rows); if (top) c = blend(c, 0xffffff, .35); const rang = t - rung.get(j * 20 + i); if (rang >= 0 && rang < .6) c = blend(0xffffff, c, rang / .6);
         const r = 6 * k; for (let y = -6; y <= 6; y++) for (let x = -5; x <= 5; x++) { const d = Math.hypot(x, y); if (d > r) continue; const X = cx + x, Y = cy + y; if (X < 2 || X > 101 || Y < 3) continue; G.put(X, Y, d > r - 1.3 && y > -2 ? on ? blend(c, 0xffe2b0, .3) : blend(c, 0x5fd0e0, .16) : d > r - 2.4 && y > -1 ? dim(c, .8) : dim(c, 1 - (y < -1 ? .28 : 0))); } }
     }};
   },
   /* a playlist ticking itself off; one bad copy gets swapped, one needs asking about */
   playlist() {
     const N = 104, cov = [[K.koi, K.white], [0x2c3f86, K.white], [K.green, 0xbfe37a], [0x8a2f66, K.gold], [0x1aa0b0, K.koi], [K.gold, 0x5a2457]], len = [44, 33, 50, 38, 46, 30], sub = [24, 30, 20, 26, 18, 22];
-    return {N, paint(G, p, t) { G.a.fill(-1); slab(G, 2, 3, 100, 98, K.pale); slab(G, 3, 4, 98, 96, K.deep);
+    return {N, poke(x, y) { const i = Math.floor((y - 7) / 15); if (i < 0 || i > 5 || x < 5 || x > 98) return false; play(i); return true; }, paint(G, p, t) { G.a.fill(-1); slab(G, 2, 3, 100, 98, K.pale); slab(G, 3, 4, 98, 96, K.deep);
       for (let i = 0; i < 6; i++) { const y = 8 + i * 15, a = i * .035, s = over(span(p, a, a + .12)), x = Math.round(mix(-104, 7, s)), b = .16 + i * .1, bad = i === 2, ask = i === 4, k = span(p, b, b + .14), k2 = bad ? span(p, b + .22, b + .38) : 0, fail = bad && k >= 1 && k2 <= 0, done = bad ? k2 >= 1 : ask ? p > b + .27 : k >= 1; const X = x + (fail ? Math.round(Math.sin(p * 160) * 1.5) : 0); const pb = (a, b, w, h, c) => { for (let m = 0; m < h; m++) for (let n = 0; n < w; n++) if (a + n > 3 && a + n < 100) G.put(a + n, b + m, c); };
         for (let m = 0; m < 11; m++) for (let n = 0; n < 11; n++) if (X + n > 3) G.put(X + n, y + m, Math.hypot(n - 5, m - 5) < 3.4 ? cov[i][1] : cov[i][0]); pb(X + 15, y, len[i], 2, done ? K.white : 0x9fb8c2); pb(X + 15, y + 4, sub[i], 1, 0x4f7682);
         pb(X + 15, y + 8, 60, 2, 0x1b4655); const f = k2 > 0 ? k2 : k; pb(X + 15, y + 8, Math.round(60 * f), 2, fail ? K.red : done ? K.green : ask && k >= 1 ? K.gold : K.koi); if (f > 0 && f < 1) pb(X + 14 + Math.round(60 * f), y + 7, 2, 4, K.white);
@@ -397,6 +438,7 @@ function scene() {
   for (const w of wins) { if (w.isle && (still || level < 2 || beat % 2 === 0) && w.beat !== beat) { w.beat = beat; isleTick(w, now); } const y = w.y - scrollY; if (w.img && w.w > 0 && y < H && y + w.h > 0) c.drawImage(w.img, w.x, y, w.w, w.h); }
   for (const p of food) { const k = Math.min(1, (14 - (now - p.t)) / 2); c.globalAlpha = k * .4; c.fillStyle = '#01141c'; c.beginPath(); c.arc(p.x + 5, p.y + 9, p.r, 0, 7); c.fill(); c.globalAlpha = k; c.fillStyle = '#d98a3e'; c.beginPath(); c.arc(p.x, p.y, p.r, 0, 7); c.fill(); c.fillStyle = '#ffd08a'; c.beginPath(); c.arc(p.x - 1, p.y - 1, p.r * .42, 0, 7); c.fill(); }
   c.globalAlpha = 1; for (const f of [...koi].sort((a, b) => a.z - b.z)) koiDraw(f, now);
+  floats();
 }
 
 /* ---------- water ---------- */
@@ -414,21 +456,21 @@ vec2 P=uv*size,ab=b-a;float k=clamp(dot(P-a,ab)/max(dot(ab,ab),1e-4),0.,1.);floa
 float e=distance(P,drop.xy);s-=drop.z*exp(-e*e/500.);
 o=vec4(clamp(s,-3.,3.),c.r,0,1);}`);
   const show = prog(`#version 300 es
-precision highp float;in vec2 uv;out vec4 o;uniform sampler2D h,s;uniform vec2 px,size;uniform float t,scroll,off,slip;uniform vec4 lamp[12];uniform vec3 torch;
+precision highp float;in vec2 uv;out vec4 o;uniform sampler2D h,s;uniform vec2 px,size;uniform float t,scroll,off,slip;uniform vec4 lamp[12];uniform vec3 torch,plug;uniform float disco;
 float net(vec2 p,float t){float d=1.;mat2 m=mat2(.8,.6,-.6,.8);for(int i=0;i<3;i++){p=m*p*1.27+vec2(t*.21,-t*.17);p+=.9*sin(p.yx*1.1+t*.5);d=min(d,abs(sin(p.x)+cos(p.y))*.62);}return pow(1.-d,7.);}
 void main(){vec2 z=uv+vec2(0,off);float l=texture(h,z-vec2(px.x,0)).r,r=texture(h,z+vec2(px.x,0)).r,b=texture(h,z-vec2(0,px.y)).r,u=texture(h,z+vec2(0,px.y)).r,c=texture(h,z).r;
 vec2 g=vec2(r-l,u-b);vec2 P=uv*size;P.y-=scroll;
 vec2 w=vec2(cos(P.x*.021+t*1.1+sin(P.y*.013+t*.6)*1.6),cos(P.y*.024-t*.9+sin(P.x*.015-t*.5)*1.6));
-vec2 n=g*26.+w*1.7;vec2 q=uv+n/size+vec2(0,slip);
+vec2 n=g*26.+w*1.7;vec2 D=uv*size-plug.xy;float pd=dot(D,D),sw=plug.z*5.*exp(-pd/90000.),cs=cos(sw),sn=sin(sw);vec2 q=uv+n/size+vec2(0,slip)+(mat2(cs,sn,-sn,cs)*D-D)/size;
 vec3 k=vec3(texture(s,q+n*.10/size).r,texture(s,q).g,texture(s,q-n*.10/size).b);
 float ca=net((P+n*2.5)*.0125,t*1.2);
 float focus=(l+r+u+b-4.*c);
-vec3 lit=vec3(.21,.26,.32);float glow=0.,lens=0.;vec2 A=uv*size+n*.6;
-for(int i=0;i<12;i++){vec4 m=lamp[i];if(m.w<=0.)continue;float d=distance(A,m.xy)/m.z;float f=m.w/pow(1.+d*d,1.25);glow+=f;lens+=m.w*exp(-dot(uv*size-m.xy,uv*size-m.xy)/260.);}
-glow=min(glow,1.1);lit+=vec3(.66,.90,.88)*glow;float td=distance(A,torch.xy)/210.;float th=torch.z/pow(1.+td*td,1.6);lit+=vec3(1.05,.92,.74)*th*.50;
+vec3 lit=vec3(.21,.26,.32);float glow=0.,lens=0.;vec3 hue=vec3(0);vec2 A=uv*size+n*.6;
+for(int i=0;i<12;i++){vec4 m=lamp[i];if(m.w<=0.)continue;float d=distance(A,m.xy)/m.z;float f=m.w/pow(1.+d*d,1.25);glow+=f;hue+=f*mix(vec3(.66,.90,.88),max(vec3(0),.55+.9*cos(t*2.6+float(i)*1.9+vec3(0,2.1,4.2)))*1.5,disco);lens+=m.w*exp(-dot(uv*size-m.xy,uv*size-m.xy)/260.);}
+hue/=max(glow,1e-4);glow=min(glow,1.1);lit=lit*(1.-disco*.45)+hue*glow;float td=distance(A,torch.xy)/210.;float th=torch.z/pow(1.+td*td,1.6);lit+=vec3(1.05,.92,.74)*th*.50;
 float power=glow+th*.6;k*=lit*(.94+ca*.34);k+=vec3(.05,.34,.36)*ca*power*.10+vec3(.0,.030,.040)*glow;k*=1.+clamp(focus*1.5,-.4,1.);
 vec3 N=normalize(vec3(-g*2.2-w*.035,1.));float sp=pow(max(dot(N,normalize(vec3(-.42,.55,.74))),0.),70.);
-k+=vec3(.75,.95,1.)*sp*(.25+power*.6);k+=vec3(.85,1.,.95)*lens;k/=1.+max(k.r,max(k.g,k.b))*.16;o=vec4(k,1);}`);
+k*=1.-.97*smoothstep(.15,1.,plug.z)*exp(-pd/2600.);k+=vec3(.75,.95,1.)*sp*(.25+power*.6);k+=vec3(.85,1.,.95)*lens;k/=1.+max(k.r,max(k.g,k.b))*.16;o=vec4(k,1);}`);
   const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   const tex = () => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return t; };
   G = {step, show, st:tex(), hs:[], w:0, h:0, tex};
@@ -464,10 +506,158 @@ function shine(t, fresh) {
   gl.uniform1i(v.h, 0); gl.uniform1i(v.s, 1); gl.uniform2f(v.px, 1 / G.w, 1 / G.h); gl.uniform2f(v.size, W, H); gl.uniform1f(v.t, t); gl.uniform1f(v.scroll, scrollY); gl.uniform1f(v.off, (lastY - scrollY) / H); gl.uniform1f(v.slip, (sceneY - scrollY) / H);
   // underwater lamps sit in the walls of whichever pools are on screen
   const lamps = new Float32Array(48); let q = 0; const far = Math.max(190, Math.min(330, W * .23));
-  for (const o of wins) { const r = o.el.getBoundingClientRect(); if (r.bottom < -80 || r.top > H + 80) continue; const spots = o.art === 'name' && W > 700 ? [[0, .6], [.27, 0], [.73, 0], [1, .6]] : o.art === 'plain' ? [[.5, .9]] : W > 760 ? [[-.12, .5], [1.12, .5]] : [[0, .5], [1, .5]]; for (const [x, y] of spots) if (q < 12) lamps.set([r.left + x * r.width, H - (r.top + y * r.height), far, .74], q++ * 4); }
-  gl.uniform4fv(v['lamp[0]'], lamps); gl.uniform3f(v.torch, mouse.x, H - mouse.y, torch);
+  for (const o of wins) { const r = o.el.getBoundingClientRect(); if (r.bottom < -80 || r.top > H + 80) continue; const spots = o.art === 'name' && W > 700 ? [[0, .6], [.27, 0], [.73, 0], [1, .6]] : o.art === 'plain' ? W > 760 ? [[0, .45], [.3, 1], [.7, 1], [1, .45]] : [[0, .35], [1, .35], [.5, 1]] : W > 760 ? [[-.12, .5], [1.12, .5]] : [[0, .5], [1, .5]]; for (const [x, y] of spots) if (q < 12) lamps.set([r.left + x * r.width, H - (r.top + y * r.height), far, .74], q++ * 4); }
+  gl.uniform4fv(v['lamp[0]'], lamps); { const p = plugAt(); gl.uniform3f(v.plug, p.x, H - p.y, plugK); gl.uniform1f(v.disco, disco); } gl.uniform3f(v.torch, mouse.x, H - mouse.y, torch);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
+/* ---------- silly things. spoilers below, go and poke the pond first ---------- */
+const SECRETS = {
+  boop:['Booped a fish', 'Fish have noses.'],
+  chonk:['Fed a fish far too much', 'Nobody is stopping you from overfeeding them.'],
+  plug:['Pulled the plug out', 'All this water must drain somewhere. Look for a full stop.'],
+  rain:['Made it rain fish', 'Type “fish”. No keyboard? Poke the 3 three times.'],
+  disco:['Threw a party', 'Somebody is up in that lighthouse.'],
+  pegs:['Popped the pegs', 'One fish here is made of pegs.'],
+  scales:['Practised some scales', 'Pianos have scales. So do fish.'],
+  tunes:['Put a record on', 'That playlist does work. Sort of.'],
+  bottle:['Read somebody’s post', 'Wait around a bit. Something floats past.']};
+const NAMES = ['Kevin', 'Swim Shady', 'Greg', 'Cod Almighty', 'Big Susan', 'Tuna Turner', 'Fish Number Seven', 'Soy Sauce', 'Kevin’s Lawyer', 'Moist Harold', 'Dave (Undercover Duck)'];
+const pick = a => a[Math.random() * a.length | 0], $ = id => document.getElementById(id);
+let save = {found:[], mute:false}; try { save = {...save, ...JSON.parse(localStorage.getItem('f3sh') || '{}')}; } catch {}
+save.found = (Array.isArray(save.found) ? save.found : []).filter(k => k in SECRETS);
+const keep = () => { try { localStorage.setItem('f3sh', JSON.stringify(save)); } catch {} };
+
+// sounds are made on the spot, and only ever after a click or a key
+let ac = null; const audio = () => { if (save.mute) return null; try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); return ac; } catch { return null; } };
+function tone(f, wait = 0, len = .18, type = 'sine', vol = .12, to = f) { const a = audio(); if (!a) return; const t = a.currentTime + wait + .005, o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(to, t + len); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(a.destination); o.start(t); o.stop(t + len + .03); }
+let hiss = null; function splash(vol = .3, len = .7, wait = 0) { const a = audio(); if (!a) return; if (!hiss) { hiss = a.createBuffer(1, a.sampleRate, a.sampleRate); const d = hiss.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } const t = a.currentTime + wait, s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = hiss; f.type = 'lowpass'; f.frequency.setValueAtTime(3200, t); f.frequency.exponentialRampToValueAtTime(240, t + len); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + len); s.connect(f).connect(g).connect(a.destination); s.start(t); s.stop(t + len); }
+const note = n => 220 * 2 ** (n / 12), squeak = () => { tone(820, 0, .09, 'triangle', .16, 1500); tone(1350, .1, .13, 'triangle', .12, 700); }, plink = (i, w = 0) => tone(note(12 + [0, 2, 4, 7, 9][i % 5] + 12 * (i / 5 | 0)), w, .22, 'triangle', .13);
+
+let sayT; function say(text, ms = 5200) { const n = $('note'); n.textContent = text; n.classList.add('on'); clearTimeout(sayT); sayT = setTimeout(() => n.classList.remove('on'), ms); }
+// little words that float up off the water
+function float(x, y, text, big) { const e = document.createElement('span'); e.className = 'float' + (big ? ' big' : ''); e.textContent = text; e.style.left = Math.max(70, Math.min(W - 70, x)) + 'px'; e.style.top = y + scrollY + 'px'; e.setAttribute('aria-hidden', 'true'); document.body.append(e); setTimeout(() => e.remove(), 2300); }
+const all = () => save.found.length === Object.keys(SECRETS).length;
+function shelf() {
+  $('shelf').replaceChildren(...Object.entries(SECRETS).map(([k, [name, hint]]) => { const li = document.createElement('li'), got = save.found.includes(k); li.textContent = got ? name : hint; li.className = got ? 'got' : ''; return li; }));
+  $('tally').textContent = all() ? 'You found all nine. There is no prize, but there is a bigger duck.' : `You’ve found ${save.found.length} of ${Object.keys(SECRETS).length}. ${save.found.length ? 'The rest are hints.' : 'Here are some hints.'}`;
+  $('bigduck').hidden = !all();
+}
+function found(k, line) {
+  const fresh = !save.found.includes(k); if (fresh) { save.found.push(k); keep(); shelf(); [0, 4, 7, 12].forEach((n, i) => tone(note(n + 12), .15 + i * .09, .2, 'triangle', .09)); }
+  if (fresh || line) say((fresh ? `Secret ${save.found.length} of ${Object.keys(SECRETS).length}. ` : '') + (line || SECRETS[k][0] + '.'), line && line.length > 60 ? 9000 : 5200);
+}
+
+/* boop */
+function boop(f) { const h = f.s[0]; float(h.x, h.y - 26, '♥ ' + f.name, true); f.v = .2; f.da += .02; drops.push([h.x, h.y, .7]); tone(420, 0, .12, 'sine', .18, 880); found('boop'); }
+
+/* overfeeding */
+let meals = [], chonk = null;
+function eaten(f) { meals = meals.filter(t => now - t < 14); meals.push(now); tone(260 + Math.random() * 120, 0, .05, 'sine', .05, 520); if (meals.length >= 25 && !chonk && !drain) { chonk = {f, t:now}; meals = []; f.want = f.L0 * 1.75; f.wide = 1.75; if (still) f.fat = 1.75; found('chonk', `${f.name} has eaten 25 snacks. ${f.name} is a problem now.`); [0, -3, -7, -12].forEach((n, i) => tone(note(n - 12), i * .16, .3, 'sawtooth', .06)); } }
+
+/* the plug */
+let drain = null, plugK = 0; const DRAIN = 4.6;
+const plugAt = () => { const w = wins[0]; return w.dot ? {x:w.dot.x, y:w.dot.y - scrollY} : {x:W / 2, y:H / 2}; };
+function pull() {
+  if (still) return found('plug'); if (drain) return; if (chonk) letGo(); drain = {t:now}; food = []; for (let i = 0; i < 14; i++) tone(520 - i * 26, i * .24, .22, 'sine', .07, 180 - i * 6); tone(150, 3.3, .5, 'sawtooth', .07, 60); splash(.4, 1.1, DRAIN);
+  found('plug', 'You pulled the plug out. The fish would like a word.');
+}
+function sink(f) {
+  const p = plugAt(), y = Math.max(-40, Math.min(H + 40, p.y)), h = f.s[0], dx = h.x - p.x, dy = h.y - y, d = Math.hypot(dx, dy), a = Math.atan2(dy, dx) + Math.min(.22, .02 + 5 / (d + 20)), r = d * .966;
+  h.x = p.x + Math.cos(a) * r; h.y = y + Math.sin(a) * r; f.a = a + 2.1; f.da = 0; f.ph += .3; f.L = f.L0 * Math.max(.07, Math.min(1, r / 210)); const g = f.L * SPAN / (M - 1);
+  for (let i = 1; i < M; i++) { const u = f.s[i - 1], q = f.s[i], b = Math.atan2(q.y - u.y, q.x - u.x); q.x = u.x + Math.cos(b) * g; q.y = u.y + Math.sin(b) * g; }
+}
+function refill() { const p = plugAt(), y = Math.max(0, Math.min(H, p.y)); drain = null; koi.forEach((f, i) => { const a = i / koi.length * Math.PI * 2, g = f.L * SPAN / (M - 1); f.a = a; f.da = 0; f.v = 5; f.scare = 1; f.away = a; f.want = f.L0; f.s.forEach((q, j) => { q.x = p.x + Math.cos(a) * (24 - j * g); q.y = y + Math.sin(a) * (24 - j * g); }); }); for (let i = 0; i < 6; i++) drops.push([p.x + Math.cos(i) * 26, y + Math.sin(i) * 26, 1.6]); }
+const letGo = () => { if (chonk) { chonk.f.want = chonk.f.L0; chonk.f.wide = 1; chonk = null; } };
+
+/* disco */
+let disco = 0, party = 0, bar = 0;
+function dance() { if (still) return found('disco'); if (party) { party = 0; tone(440, 0, .4, 'sine', .1, 110); return say('Party’s over. Everyone out.'); } party = now; bar = 0; found('disco', 'The lighthouse keeper has been waiting years for this.'); }
+function groove() { const t = now - party; if (t > 32) { party = 0; return; } while (bar * .25 < t) { const i = bar++; if (i % 2 === 0) tone(130, 0, .16, 'sine', .28, 42); else tone(6200, 0, .035, 'square', .018); const b = [0, 0, 12, 0, 3, 3, 15, 10][i % 8] + (i % 32 > 15 ? -4 : 0); tone(note(b - 24), 0, .2, 'sawtooth', .045); if (i % 16 > 7 && i % 3 === 0) tone(note([12, 15, 19, 22][i % 4]), 0, .16, 'square', .025); } }
+
+/* fish weather */
+let lastRain = -99;
+function rainFish() {
+  found('rain', 'It is raining fish. This was not in the forecast.'); if (still || (now - lastRain < 4 && lastRain > 0)) return; lastRain = now;
+  for (let i = 0; i < 44; i++) setTimeout(() => { const e = document.createElement('span'), x = Math.random() * W, y = H * (.3 + Math.random() * .68), s = 22 + Math.random() * 34, ms = 620 + y * .7; e.className = 'drop'; e.textContent = pick(['🐟', '🐟', '🐠', '🐡', '🦐', '🐟', '🥾']); e.style.cssText = `left:${x - s / 2}px;font-size:${s}px`; e.setAttribute('aria-hidden', 'true'); document.body.append(e);
+    e.animate([{transform:`translateY(-80px) rotate(${Math.random() * 360}deg)`}, {transform:`translateY(${y}px) rotate(${Math.random() * 720}deg)`}], {duration:ms, easing:'cubic-bezier(.5,0,.9,.6)'}).onfinish = () => { e.remove(); drops.push([x, y, 1]); if (i % 3 === 0) splash(.07, .25); }; }, i * 75);
+}
+let typed = '', pokes = [];
+addEventListener('keydown', e => { if (e.target.closest('input,textarea') || e.key.length !== 1) return; typed = (typed + e.key.toLowerCase()).slice(-4); if (typed === 'fish') { typed = ''; rainFish(); } });
+
+/* records */
+const RECORDS = [['Never Gonna Give You Cod', [0, 2, 5, 2, 9, 9, 7]], ['Bubbles in B Flat', [1, 5, 8, 13, 8, 5, 1]], ['Ten Hours of Filter Noise', [0, 0, 0, 0, 0, 0, 1]], ['Songs to Feed Ducks To', [7, 4, 7, 4, 9, 7, 4, 0]], ['Damp (Extended Mix)', [0, 3, 7, 10, 7, 3, 0, -5]], ['Eel Good Inc.', [0, 0, 12, 10, 7, 5, 3, 5]]];
+const play = i => { const [name, tune] = RECORDS[i]; tune.forEach((n, j) => tone(note(n + 12), j * .17, .2, 'square', .05)); found('tunes', `Now playing: ${name}.`); };
+
+/* post */
+const POST = ['Help. I am trapped in a website. The fish are nice though.', 'Shopping: bread, more bread, a duck.', 'If you are reading this, you are reading this.', 'Dear Kevin, please stop looking at me while I swim. Regards, Greg.', 'You have won one (1) fish. Collect it yourself.', 'I threw this in here in 2009 and it has gone nowhere.', 'IOU one pond.', 'The ducks know what you did.'];
+let bottle = null, nextPost = 11;
+const openPost = () => { const b = bottle; bottle = null; nextPost = now + 40; drops.push([b.x, b.y - scrollY, 1.1]); tone(300, 0, .07, 'sine', .25, 900); found('bottle', 'The note says: “' + pick(POST) + '”'); };
+
+/* ducks */
+let ducks = []; const paintOn = (w, h, f) => { const b = document.createElement('canvas'); b.width = w; b.height = h; f(b.getContext('2d')); return b; };
+const oval = (g, x, y, a, b, r, col) => { g.fillStyle = col; g.beginPath(); g.ellipse(x, y, a, b, r, 0, 7); g.fill(); };
+const duckArt = crown => paintOn(200, 200, g => { // seen from above, facing right
+  g.fillStyle = '#f08c10'; g.beginPath(); g.moveTo(48, 84); g.lineTo(12, 100); g.lineTo(48, 116); g.fill(); oval(g, 88, 100, 60, 45, 0, '#f08c10'); oval(g, 90, 98, 55, 40, 0, '#ffa81f'); oval(g, 78, 72, 34, 13, .12, '#ee8a10'); oval(g, 78, 128, 34, 13, -.12, '#ee8a10'); oval(g, 80, 70, 30, 9, .12, '#ffb53a'); oval(g, 80, 126, 30, 9, -.12, '#ffb53a');
+  oval(g, 172, 100, 19, 14, 0, '#d8390f'); oval(g, 171, 98, 17, 11, 0, '#ff5a1c'); oval(g, 136, 101, 33, 32, 0, '#ee8a10'); oval(g, 137, 99, 30, 29, 0, '#ffb02a'); for (const y of [80, 119]) { oval(g, 150, y, 7, 6, 0, '#160d08'); oval(g, 152, y - 2, 2.2, 2.2, 0, '#fff'); } oval(g, 126, 90, 9, 6, -.5, 'rgba(255,255,255,.4)');
+  if (crown) { oval(g, 124, 100, 25, 25, 0, '#a8560a'); oval(g, 124, 98, 24, 24, 0, '#ffe08a'); oval(g, 124, 98, 15, 15, 0, '#b3202e'); for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2, x = 124 + Math.cos(a) * 23, y = 98 + Math.sin(a) * 23; oval(g, x, y, 7, 7, 0, '#fff0b8'); oval(g, x, y, 3.4, 3.4, 0, i % 2 ? '#2f7cf0' : '#e8303f'); } } });
+const ART = {duck:duckArt(), king:duckArt(true), shade:paintOn(200, 200, g => { oval(g, 90, 100, 60, 45, 0, '#01141c'); oval(g, 142, 100, 36, 30, 0, '#01141c'); }),
+  bottle:paintOn(200, 90, g => { g.fillStyle = 'rgba(150,235,190,.5)'; g.strokeStyle = 'rgba(225,255,240,.9)'; g.lineWidth = 4; g.beginPath(); g.roundRect(8, 14, 118, 62, 22); g.fill(); g.stroke(); g.beginPath(); g.roundRect(122, 32, 44, 26, 6); g.fill(); g.stroke(); g.fillStyle = '#b9793f'; g.beginPath(); g.roundRect(162, 34, 26, 22, 5); g.fill(); g.fillStyle = '#fff4d8'; g.beginPath(); g.roundRect(30, 30, 74, 30, 5); g.fill(); g.strokeStyle = '#d9402a'; g.lineWidth = 5; g.beginPath(); g.moveTo(66, 30); g.lineTo(66, 60); g.stroke(); g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 5; g.beginPath(); g.moveTo(28, 23); g.lineTo(100, 23); g.stroke(); })};
+const duckPond = () => { const r = $('duckpond').getBoundingClientRect(); return {top:r.top + scrollY, bot:r.bottom + scrollY, mid:(r.top + r.bottom) / 2 + scrollY}; };
+function addDuck(king) { const p = duckPond(), r = (W < 700 ? 25 : 34) * (king ? 2.3 : 1); ducks.push({x:W * (.12 + Math.random() * .76), y:mix(p.top + r + 20, p.bot - r - 20, still ? Math.random() : .2 + Math.random() * .6), vx:0, vy:0, a:Math.random() * 6.3, va:0, r, h:still ? 0 : 1, king, w:Math.random() * 9}); squeak(); }
+function bob(d, P) {
+  if (d.h > 0) { d.h = Math.max(0, d.h - .05); if (!d.h) { drops.push([d.x, d.y - scrollY, d.king ? 2.4 : 1.3]); splash(d.king ? .4 : .12, .4); } return; }
+  const dx = d.x - mouse.x, dy = d.y - scrollY - mouse.y, q = Math.hypot(dx, dy); if (mouse.on && q < d.r + 46 && mouse.v > .5) { const k = Math.min(1.4, mouse.v * .05) * (1 - q / (d.r + 90)); d.vx += dx / (q || 1) * k + (mouse.x - mouse.px) * .015; d.vy += dy / (q || 1) * k + (mouse.y - mouse.py) * .015; d.va += (Math.random() - .5) * .03; }
+  d.vx += Math.cos(now * .3 + d.w) * .006; d.vy += Math.sin(now * .37 + d.w * 2) * .005; d.va += Math.sin(now * .5 + d.w) * .0004 + (party ? .004 : 0);
+  for (const o of ducks) if (o !== d && !o.h) { const x = d.x - o.x, y = d.y - o.y, s = Math.hypot(x, y) || 1, R = (d.r + o.r) * .86; if (s < R) { const k = (R - s) * .03; d.vx += x / s * k; d.vy += y / s * k; o.vx -= x / s * k; o.vy -= y / s * k; } }
+  if (d.x < d.r) d.vx += .12; if (d.x > W - d.r) d.vx -= .12; if (d.y < P.top + d.r) d.vy += .12; if (d.y > P.bot - d.r) d.vy -= .12;
+  d.vx *= .982; d.vy *= .982; d.va *= .98; d.x += d.vx; d.y += d.vy; d.a += d.va;
+}
+function sprite(img, x, y, a, w, k = 1) { c.save(); c.globalAlpha = k; c.translate(x, y); c.rotate(a); const h = w * img.height / img.width; c.drawImage(img, -w / 2, -h / 2, w, h); c.restore(); }
+function floats() { // drawn over the fish, because they float
+  for (const d of ducks) { const y = d.y - scrollY; if (y < -160 || y > H + 160) continue; const w = d.r * 2.5 * (1 + d.h * .9); sprite(ART.shade, d.x + 8 + d.h * 40, y + 13 + d.h * 60, d.a, w, .4 - d.h * .25); sprite(d.king ? ART.king : ART.duck, d.x, y - d.h * 60, d.a + Math.sin(now * 1.7 + d.w) * .05, w, 1); }
+  if (bottle) { const y = bottle.y - scrollY; if (y > -80 && y < H + 80) sprite(ART.bottle, bottle.x, y, bottle.a, bottle.w); }
+}
+
+// runs sixty times a second with the rest of the pond
+function mischief() {
+  if (drain && now - drain.t > DRAIN) refill(); plugK += ((drain ? 1 : 0) - plugK) * (drain ? .025 : .12); if (plugK < .002) plugK = 0;
+  if (chonk && now - chonk.t > 24) { say(`${chonk.f.name} has burped and is fine.`); tone(150, 0, .5, 'sawtooth', .14, 62); letGo(); }
+  if (!drain) for (const f of koi) { f.L += ((f.want || f.L0) - f.L) * .035; f.fat += ((f.wide || 1) - f.fat) * .035; }
+  if (party) groove(); disco += ((party ? 1 : 0) - disco) * .04; if (disco < .002) disco = 0;
+  if (ducks.length) { const P = duckPond(); for (const d of ducks) bob(d, P); }
+  if (!bottle && now > nextPost) { const d = Math.random() > .5 ? 1 : -1; bottle = {d, x:d > 0 ? -70 : W + 70, y:scrollY + H * (.2 + Math.random() * .6), a:0, w:W < 700 ? 84 : 104, z:Math.random() * 9}; }
+  if (bottle) { const b = bottle; b.x += b.d * W / 1500; b.y += Math.sin(now * .8 + b.z) * .25; b.a = Math.sin(now * .55 + b.z) * .4 - .2; if (b.x < -90 || b.x > W + 90) { bottle = null; nextPost = now + 18; } else if (Math.abs(b.y - scrollY - H / 2) > H) { bottle = null; nextPost = now + 3; } }
+}
+
+// what did they poke? true if it was something
+function poke(x, y) {
+  const Y = y + scrollY; for (let i = ducks.length; i--;) { const d = ducks[i]; if (Math.hypot(d.x - x, d.y - Y) < d.r * 1.15) { squeak(); d.va += .12; d.vy -= 1; float(x, y - 30, d.king ? 'SQUEAK' : 'squeak', d.king); return true; } }
+  if (bottle && Math.hypot(bottle.x - x, bottle.y - Y) < bottle.w * .62) { openPost(); return true; }
+  const n = wins[0]; if (n.dot && Math.abs(x - n.dot.x) < n.dot.r && Math.abs(Y - n.dot.y) < n.dot.r) { pull(); return true; }
+  if (!drain) for (const f of koi) if (Math.hypot(f.s[1].x - x, f.s[1].y - y) < Math.max(20, f.L * .13)) { boop(f); return true; }
+  if (n.three && Math.abs(x - n.three.x) < n.three.w && Math.abs(Y - n.three.y) < n.three.h) { const t = performance.now(); pokes = pokes.filter(q => t - q < 2500); pokes.push(t); tone(300 * pokes.length, 0, .08, 'sine', .12); if (pokes.length > 2) { pokes = []; rainFish(); } return true; }
+  for (const w of wins) if (w.isle && w.isle.d.poke) { const N = w.isle.d.N, gx = (x - w.x) / w.w * N, gy = (Y - w.y) / w.h * N; if (gx >= 0 && gy >= 0 && gx < N && gy < N && w.isle.p > .5 && w.isle.d.poke(gx, gy)) return true; }
+  return false;
+}
+
+/* the shallow end */
+const ANSWERS = ['Glub.', 'Yes, but wetter.', 'The fish says no.', 'Ask again after lunch.', 'Outlook: damp.', 'He wasn’t listening. Say it again.', 'Only on Tuesdays.', 'Bread.', 'Absolutely. Tell no one.', 'Have you tried being a fish?', 'He looked at you for a long time and then swam off.', 'Ask the duck.', 'That is between you and the pond.', 'Yes. No. What was the question?', 'He forgot. It’s been three seconds.'];
+let lastA = ''; $('ask').addEventListener('submit', e => { e.preventDefault(); let a; do a = pick(ANSWERS); while (a === lastA); lastA = a; const o = $('answer'); o.textContent = 'The fish is thinking…'; [0, 1, 2].forEach(i => tone(240 + i * 60, i * .16, .1, 'sine', .12, 420 + i * 60)); setTimeout(() => { o.textContent = a; tone(200, 0, .2, 'sine', .14, 130); }, still ? 0 : 750); });
+const QUACKS = ['One duck. Sensible.', 'Two ducks.', 'They’ve started talking.', 'That’s a lot of duck.', 'You can stop whenever you like.', 'Please.', 'The fish have complained.'];
+$('duck').addEventListener('click', () => { if (ducks.length >= 30) { $('ducksay').textContent = 'The pond is full. Thirty ducks is the legal limit.'; squeak(); return; } addDuck(); const n = ducks.length; $('ducksay').textContent = n < 3 ? QUACKS[n - 1] : n < 6 ? QUACKS[2] : n < 11 ? QUACKS[3] : n < 17 ? QUACKS[4] : n < 23 ? QUACKS[5] : QUACKS[6]; if (still) frame(0); });
+$('bigduck').addEventListener('click', () => { if (!ducks.some(d => d.king)) { addDuck(true); tone(110, 0, .6, 'sawtooth', .1, 70); } else squeak(); $('ducksay').textContent = 'All hail the duck.'; if (still) frame(0); });
+const NOPE = ['Do not press', 'I just said', 'Stop that', 'It’s load-bearing', 'Greg is telling on you', 'Last warning']; let press = 0;
+$('nope').addEventListener('click', () => {
+  const b = $('nope'); if (b.classList.contains('sunk')) return; press++; tone(160 - press * 8, 0, .14, 'square', .08, 90); if (press < NOPE.length) { b.textContent = NOPE[press]; return; }
+  press = 0; const r = b.getBoundingClientRect(); b.classList.add('sunk'); tone(900, 0, .8, 'sine', .12, 120); $('nopesay').textContent = 'Well, now it’s in the pond.';
+  setTimeout(() => { const x = r.left + r.width / 2, y = Math.min(H - 30, duckPond().mid - scrollY); splash(.5, 1); for (let i = 0; i < 5; i++) drops.push([x + (i - 2) * 26, y, 2]); for (const f of koi) f.scare = 1; for (const d of ducks) { d.vx += (Math.random() - .5) * 9; d.vy += (Math.random() - .5) * 7; d.va += (Math.random() - .5) * .4; } }, still ? 0 : 800);
+  setTimeout(() => { b.classList.remove('sunk'); b.textContent = 'Do not press (damp)'; $('nopesay').textContent = 'It floated back. Leave it alone.'; }, 7000);
+});
+const muteText = () => { $('mute').textContent = save.mute ? 'Turn sound on' : 'Turn sound off'; }; $('mute').addEventListener('click', () => { save.mute = !save.mute; keep(); muteText(); if (save.mute) { if (ac) { ac.close(); ac = null; hiss = null; } } else squeak(); });
+muteText(); shelf();
+{ const t = document.title; document.addEventListener('visibilitychange', () => { document.title = document.hidden ? 'the fish miss you' : t; }); }
+console.log('%c><(((º>  hello. there are nine secrets in the pond. you are reading the source, which is cheating, and I respect it.', 'color:#ff7a4a;font-size:14px');
+
 let seenY = scrollY;
 const slide = (f, y) => { for (const p of f.s) p.y += y; if (f.o) for (const p of f.o) p.y += y; };
 // one sixtieth of a second of pond life
@@ -475,6 +665,7 @@ function step() {
   const t = now; beat++; food = food.filter(p => t - p.t < 14);
   mouse.v = Math.hypot(mouse.x - mouse.px, mouse.y - mouse.py);
   if (!still) {
+    mischief();
     for (const f of koi) { f.o ||= f.s.map(p => ({x:p.x, y:p.y})); f.s.forEach((p, i) => { f.o[i].x = p.x; f.o[i].y = p.y; }); f.oph = f.ph; swim(f, t); }
     if (t > idle) { idle = t + 2.6; drops.push([Math.random() * W, Math.random() * H, .5]); }
   }
@@ -491,12 +682,12 @@ function draw(ms, k, fresh = true) {
   if (G) shine(now, fresh);
 }
 function frame(ms) { now = ms / 1000; step(); draw(ms, 1); }
-// physics keeps to 60 steps a second on every monitor, and pictures go up to 144 a second.
+// physics keeps to 60 steps a second on every monitor, and pictures go up to about 200 a second.
 // if a computer can't keep up: level 1 redraws the fish on every other picture, levels 2 and 3 also draw fewer pixels
 const TICK_MS = 1000 / 60; let owed = 0, last = 0, drawn = 0, turnNo = 0, gaps = [], best = 17, calm = 0, wait = 3, strikes = 0;
 function loop(ms) {
   requestAnimationFrame(loop); const gap = ms - last; last = ms; owed = Math.min(owed + gap, TICK_MS * 3);
-  gaps.push(gap); if (ms - drawn < 6.4) return; drawn = ms;
+  gaps.push(gap); if (ms - drawn < 5) return; drawn = ms;
   now = ms / 1000; while (owed >= TICK_MS) { owed -= TICK_MS; step(); }
   draw(ms, owed / TICK_MS, !level || !G || ++turnNo % 2 === 0);
   if (gap > 250 || ms < 1500) { gaps = []; strikes = 0; return; }  // just loaded, or the tab was hidden: not the computer's fault
@@ -507,14 +698,18 @@ function loop(ms) {
   else if (!slow && level && ms - calm > wait * 1000) { level--; calm = ms; if (level) fit(); }  // always climb back up
 }
 addEventListener('pointermove', e => { if (!mouse.on) { mouse.px = e.clientX; mouse.py = e.clientY; } mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = true; });
-addEventListener('pointerdown', e => {
-  if (e.target.closest('.deck')) return; drops.push([e.clientX, e.clientY, 1.1]);
-  if (!still) for (let i = 0; i < 5 && food.length < 40; i++) { const a = i * 2.4 + Math.random(), r = 8 + i * 9; food.push({x:e.clientX + Math.cos(a) * r, y:e.clientY + Math.sin(a) * r, r:2.8 + Math.random() * 1.4, t:now}); }
-});
+// a mouse acts on press; a finger acts on a finished tap, so starting to scroll doesn't set things off
+let finger = false; const dry = e => e.target.closest('.deck');
+function act(e) {
+  const x = e.clientX, y = e.clientY; if (!poke(x, y)) { if (still) eaten(koi[0]); else if (!drain) for (let i = 0; i < 5 && food.length < 40; i++) { const a = i * 2.4 + Math.random(), r = 8 + i * 9; food.push({x:x + Math.cos(a) * r, y:y + Math.sin(a) * r, r:2.8 + Math.random() * 1.4, t:now}); } } if (still) frame(0);
+}
+addEventListener('pointerdown', e => { finger = e.pointerType !== 'mouse'; if (dry(e) || e.button) return; drops.push([e.clientX, e.clientY, 1.1]); if (!finger) act(e); });
+addEventListener('click', e => { if (finger && !dry(e) && e.detail) act(e); });
+addEventListener('pointermove', e => { if (e.buttons !== 1 || finger || dry(e)) return; for (const w of wins) if (w.isle?.d.hold) { const N = w.isle.d.N; w.isle.d.poke((e.clientX - w.x) / w.w * N, (e.clientY + scrollY - w.y) / w.h * N); } }); // run along the scales
 document.documentElement.addEventListener('pointerleave', () => mouse.on = false);
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { fit(); if (still) frame(0); }, 120); });
 if (still) { addEventListener('scroll', () => frame(0), {passive:true}); }
-fit(); still ? frame(0) : requestAnimationFrame(loop);
+fit(); if (still) bottle = {x:W * .8, y:duckPond().mid, a:-.3, w:W < 700 ? 84 : 104}; still ? frame(0) : requestAnimationFrame(loop);
 if (document.fonts) document.fonts.load('800 40px "Barlow Condensed"').then(() => { fit(); if (still) frame(0); });
 }
 </script>
